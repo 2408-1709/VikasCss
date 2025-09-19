@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: auto;
+            padding: 0 15px;
+            /* for spacing */
+        }
+
+
+        .first {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            background-color: #e5dbdb6b;
+            padding: 20px 25px;
+
+        }
+
+        .navbar {
+            display: flex;
+        }
+
+        .navbar .box span {
+            font-size: 22px;
+            font-weight: 700;
+            color: #4b208c;
+        }
+
+        .box1 ul li {
+            display: inline;
+            padding: 42px;
+            padding: 7px 20px;
+            margin: 10px 15px;
+            color: #000;
+            text-align: center;
+            border-radius: 35px;
+            text-transform: uppercase;
+            font-size: 15px;
+
+        }
+
+        .box1 ul .button0 a {
+            text-decoration: none;
+        }
+
+        .box1 li:hover {
+            background-color: #4b208c;
+            color: #fff;
+        }
+
+        .slider {
+            display: flex;
+            background-color: #e5dbdb6b;
+            padding: 20px 25px;
+            margin-bottom: 1px;
+        }
+
+        .slider .box2 h1 {
+            text-transform: uppercase;
+        }
+
+        .box2 {
+            width: 48%;
+            display: block;
+        }
+
+        .box3 {
+            width: 48%;
+            margin-left: 165px;
+        }
+
+        .slider .box2 p {
+            margin-top: 20px;
+            font-weight: 500;
+            font-family: sans-serif;
+            margin: 31px 1px;
+            padding: 3px 47px;
+            margin-left: -47px;
+            line-height: 23px;
+        }
+
+        .slider .button a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 40px;
+            background-color: #4b208c;
+            color: #fff;
+            border-radius: 35px;
+            margin-top: 35px;
+        }
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .header, .slider, .slider-in, .blog-in, .box11 {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .box2, .box3, .left-content, .input-slot {
+    width: 100%;
+    margin: 20px 0;
+  }
+
+  .box11 .box4 {
+    width: 45%;
+    margin: 10px auto;
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .box11 .box4 {
+    width: 100%;
+  }
+
+  .slider .box2 h1 {
+    font-size: 24px;
+  }
+
+  .blog-image {
+    margin: 15px 0;
+  }
+
+  .last-slot1 .col input {
+    width: 100%;
+    margin: 10px 0;
+  }
+}
+/* Hide nav items on mobile */
+@media (max-width: 768px) {
+  .box1 ul {
+    display: none;
+    flex-direction: column;
+    background: #4b208c;
+    padding: 10px;
+  }
+
+  .box1.active ul {
+    display: flex;
+  }
+}
+
+        .slider .box3 img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 50%;
+            border: 9px solid #4b208c;
+        }
+
+        .block-section {
+            margin-top: 60px;
+            justify-items: center;
+            display: block;
+
+        }
+
+        .block-section .heading {
+            display: flex;
+        }
+
+        .block-section i {
+            margin: 6px 4px;
+            padding: 0px 8px;
+            color: #4b208c;
+            font-size: 26px;
+        }
+
+        .box11 {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            flex-wrap: wrap;
+        }
+
+        .box11 .box4 {
+            justify-items: center;
+        }
+
+        .box4 {
+            width: 27%;
+            padding: 5px 26px;
+            margin: 36px 7px;
+            box-shadow: 0px 0px 4px 0px gray;
+
+        }
+
+        .box4 h3 {
+            margin: 11px 1px;
+            padding: 5px 7px
+        }
+
+        .box4 p {
+            margin: 26px 3px;
+            padding: 5px 10px;
+        }
+
+        .box5 {
+            display: flex;
+            justify-content: center;
+        }
+
+        .block-section .button2 a {
+            text-decoration: none;
+            padding: 14px 44px;
+            background-color: #4b208c;
+            color: #fff;
+            border-radius: 35px;
+            margin-top: 35px;
+        }
+
+        .block-section .button2 {
+            margin: 49px 17px;
+        }
+
+        .slider-section2 {
+            margin-top: 128px;
+            background-color: #e5dbdb6b;
+        }
+
+        .slider-in {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 12px 6px;
+            padding: 4px 4px;
+        }
+
+        .slider-section2 .button3 a {
+            text-decoration: none;
+            padding: 14px 44px;
+            background-color: #4b208c;
+            color: #fff;
+            border-radius: 35px;
+        }
+
+        .slider-section2 .button3 {
+            margin-top: 82px;
+        }
+
+        .slider-section2 p {
+            margin-top: 29px;
+        }
+
+        .slider-section2 .slider-in .right-image img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 7px solid #4b208c;
+        }
+
+        .slider-section2 .slider-in .left-image img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 7px solid #4b208c;
+        }
+
+        .left-content {
+            width: 48%;
+            margin-top: -60px;
+        }
+
+        .blog-section {
+            text-align: center;
+            margin-top: 104px;
+        }
+
+        .block-section img {
+            display: block;
+        }
+
+        .blog-in {
+            display: flex;
+            text-align: start;
+        }
+
+        .blog-head {
+            display: flex;
+            justify-content: center;
+            margin: 18px;
+            padding: 12px;
+        }
+
+        .blog-head img {
+            margin: 1px 8px;
+            padding: 0px 9px
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: fit-content;
+        }
+
+        .blog-image {
+            box-shadow: 0px 0px 4px gray;
+            margin: 35px 30px;
+        }
+
+        .blog-image h3 {
+            margin: 13px 22px;
+            padding: 4px 3px
+        }
+
+        .blog-image p {
+            margin: 8px 22px;
+            padding: 5px 4px;
+        }
+
+        .outer-slot {
+            display: block;
+
+        }
+
+        .head-slot {
+            display: flex;
+            margin: 39px 22px;
+            padding: 2px 9px;
+
+        }
+
+        .in-slot {
+            display: flex;
+            justify-content: space-between;
+            margin: 9px 21px;
+            padding: 2px 9px;
+        }
+
+        .in-slot .input-slot {
+            width: 45%;
+        }
+
+        .in-slot .input-slot input {
+            width: 100%;
+            margin: 16px 2px;
+            padding: 16px 12px;
+            border: 0;
+            box-shadow: 0px 0px 4px 0px gray;
+        }
+
+        .input-slot .button4 a {
+            text-decoration: none;
+            padding: 14px 44px;
+            background-color: #4b208c;
+            color: #fff;
+            border-radius: 35px;
+            margin-top: 35px;
+        }
+
+        .input-slot .button4 {
+            margin-top: 35px;
+        }
+
+        .contact-slot {
+            margin: 30px;
+            padding: 12px;
+            margin-bottom: 130px;
+        }
+
+        .last-content {
+            background-color: #190734;
+            color: #fff;
+
+        }
+
+        .last-slot1 .row .row1 .col2 a {
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            margin: 7px;
+            padding: 7px;
+        }
+
+
+        .last-slot1 .col {
+            display: flex;
+        }
+
+        .last-slot1 .row .row1 .col2 a i {
+            margin: 0px 6px;
+            padding: 0px 18px;
+        }
+
+        .last-slot1 .row .row1 .col2 {
+            margin: 43px 43px;
+            padding: 26px 31px;
+        }
+
+        .last-slot1 .row .row1 {
+            display: flex;
+        }
+
+        .last-slot1 .col {
+            align-items: center;
+        }
+
+        .last-slot1 .col .button6 a {
+            text-decoration: none;
+            color: #fff;
+            background-color: blue;
+            padding: 12px 70px;
+
+        }
+
+        .last-slot1 .col .button6 {
+            margin-left: -48px;
+        }
+
+        .last-slot1 .col input {
+            width: 517px;
+            margin: 2px 47px;
+            padding: 12px 26px;
+        }
+
+        .last-slot1 .col a {
+            text-decoration: none;
+            padding: 47px;
+        }
+
+        .last-slot1 .col a i {
+            color: #fff;
+            font-size: 26px;
+            padding: 11px;
+        }
+
+        .last-slot1 .col {
+            margin-left: 33px;
+            margin-top: -62px;
+            padding: 50px;
+        }
+
+        .design {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .icon-section {
+            margin: 1px 1px;
+        }
+    </style>
+    <div class="header ">
+        <div class="first container">
+            <div class="navbar">
+                <div class="logo">
+                    <img src="./logo.png" />
+                </div>
+                <div class="box">
+                    <span>Electrochip</span>
+                </div>
+            </div>
+            <div class="box1">
+                <ul>
+                    <div class="button0">
+                        <a href="./demo.html">
+                            <li>Home</li>
+                            <li>About</li>
+                            <li>Service</li>
+                            <li>blog</li>
+                            <li>Contact</li>
+                        </a>
+                    </div>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    <div class="slider">
+        <div class="second container">
+            <div class="box2 ">
+                <h1>Electrical<br>
+                    Service<br>
+                    Providers</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet provident dolore delectus ipsam
+                    nostrum
+                    in id illum, repudiandae sit magnam, distinctio inventore, odit cupiditate temporibus nesciunt
+                    itaque ad
+                    consequatur molestias.</p>
+                <div class="button"><a href="./demo.html">Contact Us</a></div>
+            </div>
+            <div class="box3 container">
+                <img src="./slider-img.jpg" />
+            </div>
+        </div>
+    </div>
+    <div class="block-section container">
+        <div class="heading">
+            <h1>Our Services</h1><i class="fas fa-plug"></i>
+        </div>
+        <div class="box11">
+            <div class="box4 ">
+                <img src="./s1.png" />
+                <h3>Equipment installation</h3>
+                <p>There are many variations of passages of Lorem Ipsum available,</p>
+            </div>
+            <div class="box4">
+                <img src="./s2.png" />
+                <h3>Equipment installation</h3>
+                <p>There are many variations of passages of Lorem Ipsum available,</p>
+            </div>
+            <div class="box4">
+                <img src="./s3.png" />
+                <h3>Equipment installation</h3>
+                <p>There are many variations of passages of Lorem Ipsum available,</p>
+            </div>
+            <div class="box5">
+                <div class="box4">
+                    <img src="./s4.png" />
+                    <h3>Equipment installation</h3>
+                    <p>There are many variations of passages of Lorem Ipsum available,</p>
+                </div>
+                <div class="box4">
+                    <img src="./s5.png" />
+                    <h3>Equipment installation</h3>
+                    <p>There are many variations of passages of Lorem Ipsum available,</p>
+                </div>
+            </div>
+        </div>
+        <div class="button2"><a href="./demo.html">Read More</a></div>
+    </div>
+    <div class="slider-section2">
+        <div class="third container">
+            <div class="slider-in">
+                <div class="left-content ">
+                    <h1>About us</h1>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed doeiusmod tempor incididunt ut
+                        labore
+                        et
+                        dolore magna aliqua. Utenim ad minim veniam, quis nostrud exercitation ullamco laborisnisi ut
+                        aliquip ex
+                        ea commodo consequat. Duis aute irure dolorin reprehenderit in voluptate velit
+                    </p>
+                    <div class="button3"><a href="./demo.html">Read More</a></div>
+                </div>
+                <div class="imagesss">
+                    <div class="right-image">
+                        <img src="./about-img1.jpg" />
+                    </div>
+                    <div class="left-image">
+                        <img src="./about-img2.jpg" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="blog-section  ">
+        <div class="blog-head">
+            <h1>Blog</h1>
+            <img src="./plug.png" />
+        </div>
+        <div class="blog-in container">
+            <div class="blog-image">
+                <img src="./blog1.jpg" />
+                <h3>Blog Title Goes Here</h3>
+                <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered
+                    alteration
+                    in some form, by injected humour, or randomised</p>
+            </div>
+            <div class="blog-image">
+                <img src="./blog2.jpg" />
+                <h3>Blog Title Goes Here</h3>
+                <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered
+                    alteration
+                    in some form, by injected humour, or randomised</p>
+            </div>
+        </div>
+    </div>
+    <div class="contact-slot">
+        <div class="outer-slot container">
+            <div class="head-slot">
+                <h1>Contact Us</h1>
+                <img src="./plug.png" />
+            </div>
+            <div class="in-slot">
+                <div class="input-slot">
+                    <input type="text" placeholder="Name" /><br>
+                    <input type="text" placeholder="Email" /><br>
+                    <input type="text" placeholder="Phone Number" /><br>
+                    <input type="text" placeholder="Father's Name" /><br>
+                    <input type="text" placeholder="Message" /><br>
+                    <div class="button4"><a href="./demo.html">Send</a></div>
+                </div>
+                <div class="input-slot">
+                    <iframe
+                        src="
+                  https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28449.12347613234!2d75.66375372492304!3d26.9624517546711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4d1a1a2016f7%3A0x8881be42993db9ab!2sHathod%2C%20Rajasthan%20302012!5e0!3m2!1sen!2sin!4v1734707272186!5m2!1sen!2sin"
+                        width="500" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="last-content">
+        <div class="last-slot1">
+            <div class="row">
+                <div class="row1">
+                    <div class="col2">
+                        <a href="./demo.html">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h4>Passages of Lorem ipsum Available</h4>
+                        </a>
+                    </div>
+                    <div class="col2">
+                        <a href="./demo.html">
+                            <i class="fas fa-phone-alt"></i>
+                            <h4>Call: +91 8769192408</h4>
+                        </a>
+                    </div>
+                    <div class="col2">
+                        <a href="./demo.html">
+                            <i class="fas fa-envelope"></i>
+                            <h4>E-mail@gamil.com</h4>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="icon-section">
+                <div class="col">
+                    <input type="text" placeholder="Enter your email" />
+                    <div class="button6"><a href="./demo.html">SUBSCRIBE</a></div>
+                    <a href="./demo.html">
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="design">
+        <h3>© 2045 All Rights Reserved. By HTML Design</h3>
+    </div>
+
+
+</body>
+
+</html>
